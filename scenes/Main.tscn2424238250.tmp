@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://bpo4w1cb06lug"]
+
+[ext_resource type="Script" uid="uid://bi723vd61vjix" path="res://scripts/GameManager.gd" id="2_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://bl7wc6ao2ciag" path="res://assets/BackgroundPic/wallhaven-6ld3m6.jpg" id="2_rarhs"]
+[ext_resource type="Script" uid="uid://smiedvreo3b0" path="res://scripts/BlockGrid.gd" id="2_rvslj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0bbpv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bbpv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rarhs"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vcsgt"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.45043758, 0.4492039, 0.4366271, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c01mt"]
+bg_color = Color(1, 1, 1, 0.15)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nxtc6"]
+bg_color = Color(1, 1, 1, 0.25)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlsqs"]
+bg_color = Color(0.4492039, 0.4492039, 0.4366271, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Main" type="Control" unique_id=956851381]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameManager" type="Node" parent="." unique_id=1384419127]
+script = ExtResource("2_0bbpv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=538876768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopArea" type="PanelContainer" parent="VBoxContainer" unique_id=1671457875]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0bbpv")
+
+[node name="TextContainer" type="VBoxContainer" parent="VBoxContainer/TopArea" unique_id=1618152335]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/TopArea/TextContainer" unique_id=2137124362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "艺术消图"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="VBoxContainer/TopArea/TextContainer" unique_id=526652805]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76737565, 0.7547807, 0.735357, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击消除大于等于三个的色块，全部消除即为通关，通关可下载壁纸"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=393232042]
+custom_minimum_size = Vector2(0, 1400)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 50
+
+[node name="GameArea" type="AspectRatioContainer" parent="VBoxContainer/MarginContainer" unique_id=1384106430]
+layout_mode = 2
+size_flags_vertical = 3
+ratio = 0.5625
+
+[node name="BackgroundImage" type="TextureRect" parent="VBoxContainer/MarginContainer/GameArea" unique_id=1136811209]
+layout_mode = 2
+texture = ExtResource("2_rarhs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockGrid" type="Node" parent="VBoxContainer/MarginContainer/GameArea" unique_id=1071647940]
+script = ExtResource("2_rvslj")
+
+[node name="BottomArea" type="PanelContainer" parent="VBoxContainer" unique_id=309945186]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomArea" unique_id=682812785]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 28
+
+[node name="ButtonContainer" type="HBoxContainer" parent="VBoxContainer/BottomArea/MarginContainer" unique_id=730244003]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NextLevelButton" type="Button" parent="VBoxContainer/BottomArea/MarginContainer/ButtonContainer" unique_id=2074326548]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "下一关"
+
+[node name="RestartButton" type="Button" parent="VBoxContainer/BottomArea/MarginContainer/ButtonContainer" unique_id=1780884363]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "重新开始"
+
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1080852172]
+
+[node name="DeadlockPanel" type="PanelContainer" parent="PopupLayer" unique_id=271422110]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0bbpv")
+
+[node name="Window" type="PanelContainer" parent="PopupLayer/DeadlockPanel" unique_id=1592849882]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_rarhs")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupLayer/DeadlockPanel/Window" unique_id=2054476242]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer" unique_id=1059845046]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_vcsgt")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/TitleBar" unique_id=195494741]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/TitleBar/HBoxContainer" unique_id=2038521086]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "提示"
+
+[node name="CloseButton" type="Button" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/TitleBar/HBoxContainer" unique_id=520383921]
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_c01mt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_nxtc6")
+text = "x"
+
+[node name="Body" type="MarginContainer" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer" unique_id=1683924848]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/Body" unique_id=573634563]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Message" type="Label" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/Body/VBoxContainer" unique_id=1980426616]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.4492039, 0.4492039, 0.4366271, 1)
+theme_override_font_sizes/font_size = 18
+text = "死局"
+
+[node name="RestartButton" type="Button" parent="PopupLayer/DeadlockPanel/Window/VBoxContainer/Body/VBoxContainer" unique_id=1148576627]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_jlsqs")
+text = "重新开始"

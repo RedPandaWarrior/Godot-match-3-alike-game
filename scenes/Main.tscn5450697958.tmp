@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bpo4w1cb06lug"]
+
+[ext_resource type="Script" uid="uid://bi723vd61vjix" path="res://scripts/GameManager.gd" id="2_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://bl7wc6ao2ciag" path="res://assets/BackgroundPic/wallhaven-6ld3m6.jpg" id="2_rarhs"]
+[ext_resource type="Script" uid="uid://smiedvreo3b0" path="res://scripts/BlockGrid.gd" id="2_rvslj"]
+
+[node name="Main" type="Node2D" unique_id=835162961]
+
+[node name="GameManager" type="Node" parent="." unique_id=1384419127]
+script = ExtResource("2_0bbpv")
+
+[node name="TopArea" type="Control" parent="." unique_id=130056740]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GameArea" type="Control" parent="." unique_id=732884125]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="BackgroundImage" type="TextureRect" parent="GameArea" unique_id=1136811209]
+layout_mode = 0
+offset_right = 2160.0
+offset_bottom = 3840.0
+texture = ExtResource("2_rarhs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockGrid" type="Node" parent="GameArea" unique_id=1071647940]
+script = ExtResource("2_rvslj")
+
+[node name="BottomArea" type="Control" parent="." unique_id=208429875]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0

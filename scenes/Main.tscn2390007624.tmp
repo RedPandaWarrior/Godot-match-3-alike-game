@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bpo4w1cb06lug"]
+
+[ext_resource type="Script" uid="uid://bi723vd61vjix" path="res://scripts/GameManager.gd" id="2_0bbpv"]
+[ext_resource type="Texture2D" uid="uid://bl7wc6ao2ciag" path="res://assets/BackgroundPic/wallhaven-6ld3m6.jpg" id="2_rarhs"]
+[ext_resource type="Script" uid="uid://smiedvreo3b0" path="res://scripts/BlockGrid.gd" id="2_rvslj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0bbpv"]
+
+[node name="Main" type="Control" unique_id=956851381]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameManager" type="Node" parent="." unique_id=1384419127]
+script = ExtResource("2_0bbpv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=538876768]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopArea" type="PanelContainer" parent="VBoxContainer" unique_id=1671457875]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_0bbpv")
+
+[node name="TextContainer" type="VBoxContainer" parent="VBoxContainer/TopArea" unique_id=1618152335]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/TopArea/TextContainer" unique_id=2137124362]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "艺术消图"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HintLabel" type="Label" parent="VBoxContainer/TopArea/TextContainer" unique_id=526652805]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76737565, 0.7547807, 0.735357, 1)
+theme_override_font_sizes/font_size = 13
+text = "点击消除大于等于三个的色块，全部消除即为通关，通关可下载壁纸"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameArea" type="AspectRatioContainer" parent="VBoxContainer" unique_id=1610439389]
+layout_mode = 2
+size_flags_vertical = 3
+ratio = 0.5625
+
+[node name="BackgroundImage" type="TextureRect" parent="VBoxContainer/GameArea" unique_id=1136811209]
+layout_mode = 2
+texture = ExtResource("2_rarhs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlockGrid" type="Node" parent="VBoxContainer/GameArea" unique_id=1071647940]
+script = ExtResource("2_rvslj")
+
+[node name="BottomArea" type="PanelContainer" parent="VBoxContainer" unique_id=309945186]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="VBoxContainer/BottomArea" unique_id=730244003]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DownloadButton" type="Button" parent="VBoxContainer/BottomArea/ButtonContainer" unique_id=858179357]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "下载图片"
+
+[node name="NextLevelButton" type="Button" parent="VBoxContainer/BottomArea/ButtonContainer" unique_id=2074326548]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "下一关"
+
+[node name="RestartButton" type="Button" parent="VBoxContainer/BottomArea/ButtonContainer" unique_id=1780884363]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "重新开始"

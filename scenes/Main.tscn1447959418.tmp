@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://blnnwv3n4wnht"]
+
+[ext_resource type="Script" uid="uid://c8alnj3ovcf8n" path="res://scripts/Main.gd" id="1_rvslj"]
+[ext_resource type="Script" uid="uid://bi723vd61vjix" path="res://scripts/GameManager.gd" id="2_0bbpv"]
+
+[node name="Main" type="Node2D" unique_id=835162961]
+script = ExtResource("1_rvslj")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=793013885]
+
+[node name="Blocks" type="Node2D" parent="." unique_id=609896143]
+
+[node name="GameManager" type="Node" parent="." unique_id=1384419127]
+script = ExtResource("2_0bbpv")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=360470137]
+
+[node name="Layout" type="VBoxContainer" parent="UI" unique_id=774740675]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+
+[node name="TopBar" type="PanelContainer" parent="UI/Layout" unique_id=735505285]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="TopContent" type="VBoxContainer" parent="UI/Layout/TopBar" unique_id=734866046]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="UI/Layout/TopBar/TopContent" unique_id=1865211105]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "艺术消图"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="UI/Layout/TopBar/TopContent" unique_id=1681908424]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "连通最少 2 个方块可以消除
+消除所有方块可以下载背景图"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="GameArea" type="Control" parent="UI/Layout" unique_id=761951689]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BottomBar" type="PanelContainer" parent="UI/Layout" unique_id=455502809]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="BottomContent" type="VBoxContainer" parent="UI/Layout/BottomBar" unique_id=577503309]
+layout_mode = 2
+
+[node name="StatusRow" type="HBoxContainer" parent="UI/Layout/BottomBar/BottomContent" unique_id=875238227]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LockIcon" type="Label" parent="UI/Layout/BottomBar/BottomContent/StatusRow" unique_id=1191223281]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "🔒"
+
+[node name="CountLabel" type="Label" parent="UI/Layout/BottomBar/BottomContent/StatusRow" unique_id=756842654]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0 / 120"
+vertical_alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="UI/Layout/BottomBar/BottomContent" unique_id=19284491]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DownloadButton" type="Button" parent="UI/Layout/BottomBar/BottomContent/ButtonRow" unique_id=48436508]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "下载图片"
+
+[node name="NextButton" type="Button" parent="UI/Layout/BottomBar/BottomContent/ButtonRow" unique_id=2140095145]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "下一关"
+
+[node name="ReplayButton" type="Button" parent="UI/Layout/BottomBar/BottomContent/ButtonRow" unique_id=2067721408]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "重玩"
+
+[node name="DeadPopup" type="PanelContainer" parent="UI" unique_id=1307877910]
+visible = false
+custom_minimum_size = Vector2(200, 120)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PopupContent" type="VBoxContainer" parent="UI/DeadPopup" unique_id=2100981868]
+layout_mode = 2
+
+[node name="PopupLabel" type="Label" parent="UI/DeadPopup/PopupContent" unique_id=1755475719]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "无解！"
+horizontal_alignment = 2
+
+[node name="PopupReplay" type="Button" parent="UI/DeadPopup/PopupContent" unique_id=1374032496]
+layout_mode = 2
+size_flags_vertical = 3
+text = "重玩"

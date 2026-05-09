@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bpo4w1cb06lug"]
+
+[ext_resource type="Script" uid="uid://bi723vd61vjix" path="res://scripts/GameManager.gd" id="2_0bbpv"]
+[ext_resource type="Script" uid="uid://smiedvreo3b0" path="res://scripts/BlockGrid.gd" id="2_rvslj"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rvslj"]
+load_path = "res://.godot/imported/001.jpg-d642a23bd043bf960690394fa2e38546.ctex"
+
+[node name="Main" type="Node2D" unique_id=835162961]
+
+[node name="GameManager" type="Node" parent="." unique_id=1384419127]
+script = ExtResource("2_0bbpv")
+
+[node name="GameArea" type="Node" parent="." unique_id=600707042]
+
+[node name="BackgroundImage" type="TextureRect" parent="GameArea" unique_id=1136811209]
+offset_right = 2160.0
+offset_bottom = 3840.0
+texture = SubResource("CompressedTexture2D_rvslj")
+stretch_mode = 6
+
+[node name="BlockGrid" type="Node" parent="GameArea" unique_id=1071647940]
+script = ExtResource("2_rvslj")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=57867926]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.14509805, 0.38039216, 1, 1)
